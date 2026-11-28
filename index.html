@@ -191,7 +191,7 @@ section{padding:76px 0}
 <div><span class="lead">About me</span><h2>Curious about how useful software gets built.</h2></div>
 <div>
 <p>I’m currently a first-year student at Multimedia University. Alongside my studies, I’m self-driven in my learning, always seeking knowledge and working to advance my skills.</p>
-<p>My long-term goal is to become an AI Engineer, building AI-powered software and intelligent systems that solve practical problems and create meaningful value.My foundation is Python and Django, and I’m comfortable with Django REST Framework CRUD operations while I keep sharpening my API skills.</p>
+<p>I’m an aspiring software developer who wants to build useful digital products and solve real problems. My foundation is Python and Django, and I’m comfortable with basic Django REST Framework CRUD operations while I keep sharpening my API skills.</p>
 <p>On the frontend, I’m open about my approach: I use AI-assisted tools and design workflows to create modern React and Tailwind CSS interfaces. My strength is directing and customizing those experiences, not writing frontend code from scratch on my own.</p>
 <p>I also use Make.com to explore simple automations for small businesses, and I’m now learning Generative AI, LLMs, agentic AI and how to connect them to backend applications. The long-term goal is a company that builds valuable software.</p>
 </div></div></section>
@@ -206,7 +206,7 @@ section{padding:76px 0}
 <span class="lead">Featured projects</span><h2>Selected work.</h2>
 <p class="sub">Things I’ve built and am building, shared as I finish them.</p>
 <div class="fl" id="filters" role="group" aria-label="Filter projects"></div>
-<div id="own" class="row" style="margin-bottom:24px" hidden><button class="btn pri" id="addP" type="button">Add project</button><button class="btn" id="expP" type="button">Download projects.js</button><span class="note" id="expM" style="margin:0">Owner mode: projects are saved in this browser only.</span></div>
+<div id="own" class="row" style="margin-bottom:24px" hidden><button class="btn pri" id="addP" type="button">Add project</button><button class="btn" id="expP" type="button">Download projects.js</button><button class="btn" id="exitO" type="button">Exit owner mode</button><span class="note" id="expM" style="margin:0">Owner mode: projects are saved in this browser only.</span></div>
 <div class="grid g3" id="projGrid"></div>
 <dialog id="dlg" aria-labelledby="dt"><form id="pf"><h3 id="dt">Add a project</h3><label>Project name<input id="pn" required></label><label>Category<select id="pc"><option>Backend</option><option>Frontend</option><option>Full-Stack</option><option>AI &amp; Automation</option></select></label><label>Description<textarea id="pd" style="min-height:80px"></textarea></label><label>Problem it solves<textarea id="pp" style="min-height:80px"></textarea></label><label>Tech stack (comma separated)<input id="ps" placeholder="Python, Django, DRF"></label><label>GitHub link (optional)<input id="pg" type="url" placeholder="https://github.com/..."></label><label>Live demo link (optional)<input id="pv" type="url" placeholder="https://..."></label><label>Screenshot (optional)<input id="pi" type="file" accept="image/*"></label><div class="row"><button class="btn pri" type="submit">Save project</button><button class="btn" id="cx" type="button">Cancel</button></div></form></dialog>
 </div></section>
@@ -259,7 +259,7 @@ section{padding:76px 0}
 <footer><div class="wrap fb">
 <a class="logo" href="#home" aria-label="Back to top"><svg style="width:30px;height:30px"><use href="#mono"/></svg><span>SWM</span></a>
 <span>© <span id="yr"></span> Sunira Were Manda. Built with intention.</span>
-<button id="ownT" type="button" style="background:none;border:0;color:var(--mut);font:inherit;cursor:pointer;text-decoration:underline;padding:0">Owner mode</button>
+<button id="ownT" type="button" hidden>Owner mode</button>
 </div></footer>
 
 <script src="projects.js"></script>
@@ -315,7 +315,7 @@ document.querySelectorAll('a[aria-label=LinkedIn]').forEach(function(a){a.href=L
 /* projects: owner mode lets you add projects; they are saved in this browser until you paste them into PROJECTS */
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 var SAVED=[],OWN=false;
-try{SAVED=JSON.parse(localStorage.getItem('swm-projects')||'[]');OWN=localStorage.getItem('swm-owner')==='1'}catch(e){}
+SAVED=[];OWN=false; /* editing tools live in projects-manager.html on your own computer, never on the public site */
 function allP(){var seen={};return PROJECTS.concat(SAVED||[]).filter(function(p){if(!p.id)return true;if(seen[p.id])return false;seen[p.id]=1;return true})}
 function cur(){var b=$('#filters [aria-pressed=true]');return b?b.textContent:'All Projects'}
 function save(){try{localStorage.setItem('swm-projects',JSON.stringify(SAVED))}catch(e){alert('Could not save in this browser. Use Copy projects data to keep your work.')}}
@@ -323,6 +323,7 @@ function shot(p){return p.img?'<img class="shotimg" src="'+p.img+'" alt="Screens
 function plinks(p){var h='';if(p.gh)h+='<a href="'+p.gh+'" rel="noopener" target="_blank">GitHub</a>';if(p.live)h+='<a href="'+p.live+'" rel="noopener" target="_blank">Live demo</a>';if(OWN&&p.id)h+='<button type="button" class="rm" data-del="'+p.id+'">Remove</button>';return h?'<div class="pl">'+h+'</div>':''}
 function fin(o){SAVED.push(o);save();drawProj(cur());$('#dlg').close()}
 function ownUI(){$('#own').hidden=!OWN;$('#ownT').textContent=OWN?'Exit owner mode':'Owner mode';drawProj(cur())}
+$('#exitO').addEventListener('click',function(){$('#ownT').click()});
 $('#ownT').addEventListener('click',function(){OWN=!OWN;try{localStorage.setItem('swm-owner',OWN?'1':'0')}catch(e){}ownUI()});
 $('#addP').addEventListener('click',function(){$('#pf').reset();$('#dlg').showModal()});
 $('#cx').addEventListener('click',function(){$('#dlg').close()});
